@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c35"><title>TSNT — Espace associatif</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="app">
+<header class="topbar"><a class="brand" href="#"><span class="brandmark">TS</span><span><b>TOUS SOLIDAIRES</b><small>NÉO-TUILERIES</small></span></a><button id="logout" class="ghost hidden">Déconnexion</button></header>
+<main>
+<section id="login" class="login-wrap">
+<div class="welcome"><span class="eyebrow">ASSOCIATION · MABLY</span><h1>Ensemble,<br><em>plus solidaires.</em></h1><p>Retrouvez vos activités, vos inscriptions et les informations de l'association au même endroit.</p></div>
+<div class="panel login-panel"><h2>Bienvenue !</h2><p class="muted">Connectez-vous avec votre adresse e-mail.</p><form id="loginForm"><label>Adresse e-mail<input id="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></label><button class="primary full" type="submit">Recevoir mon lien de connexion</button></form><p id="loginMsg" class="notice"></p><small class="muted">Un lien sécurisé vous sera envoyé par e-mail. Aucun mot de passe à retenir.</small></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="pagehead"><div><span class="eyebrow" id="roleLabel">ESPACE ASSOCIATIF</span><h1 id="hello">Bonjour !</h1><p class="muted">Toutes les infos de votre association, simplement.</p></div><div class="avatar" id="avatar">TS</div></div>
+<nav class="tabs"><button class="tab active" data-tab="home">Accueil</button><button class="tab" data-tab="activities">Activités</button><button class="tab" data-tab="profile">Mon profil</button><button class="tab staff-only hidden" data-tab="members">Adhérents</button><button class="tab staff-only hidden" data-tab="manage">Gestion</button></nav>
+<section id="view-home" class="view"><div class="stats"><article class="stat"><span>Activités à venir</span><strong id="statActivities">—</strong></article><article class="stat"><span>Mes inscriptions</span><strong id="statRegistrations">—</strong></article><article class="stat"><span>Adhésion</span><strong id="statMembership">—</strong></article></div><div class="section-title"><div><span class="eyebrow">À NE PAS MANQUER</span><h2>Prochaines activités</h2></div><button class="text-btn" data-goto="activities">Tout voir →</button></div><div id="homeActivities" class="cards"></div><div class="section-title"><div><span class="eyebrow">VIE ASSOCIATIVE</span><h2>Actualités</h2></div></div><div id="announcements" class="cards"></div></section>
+<section id="view-activities" class="view hidden"><div class="section-title"><div><span class="eyebrow">AGENDA TSNT</span><h2>Les activités</h2></div></div><div id="activitiesList" class="cards"></div></section>
+<section id="view-profile" class="view hidden"><div class="section-title"><div><span class="eyebrow">MES INFORMATIONS</span><h2>Mon profil</h2></div></div><div class="panel"><form id="profileForm"><label>Nom et prénom<input id="fullName" required></label><label>Téléphone<input id="phone" type="tel"></label><label>Adresse e-mail<input id="profileEmail" disabled></label><button class="primary" type="submit">Enregistrer mon profil</button></form><p id="profileMsg" class="notice"></p></div></section>
+<section id="view-members" class="view hidden"><div class="section-title"><div><span class="eyebrow">ESPACE DIRIGEANTS</span><h2>Adhérents</h2></div></div><div class="panel"><p class="muted">Liste des comptes adhérents enregistrés.</p><div id="membersList"></div></div></section>
+<section id="view-manage" class="view hidden"><div class="section-title"><div><span class="eyebrow">ESPACE DIRIGEANTS</span><h2>Gestion des activités</h2></div></div><div class="panel"><h3>Créer une activité</h3><form id="activityForm" class="form-grid"><label>Nom de l'activité<input id="actTitle" required placeholder="Ex. Sortie bowling"></label><label>Lieu<input id="actLocation" placeholder="Lieu de rendez-vous"></label><label>Date et heure de début<input id="actStart" type="datetime-local" required></label><label>Date et heure de fin<input id="actEnd" type="datetime-local"></label><label>Nombre maximum de participants<input id="actCapacity" type="number" min="1" placeholder="Sans limite"></label><label>Participation (€)<input id="actPrice" type="number" min="0" step=".01" value="0"></label><label class="wide">Description<textarea id="actDescription" rows="3"></textarea></label><button class="primary" type="submit">Publier l'activité</button></form><p id="activityMsg" class="notice"></p></div><div class="panel"><h3>Inscriptions aux activités</h3><div id="adminRegistrations"></div></div></section>
+</section>
+</main><footer>© TSNT · Tous Solidaires Néo-Tuileries <span>Une association, un collectif.</span></footer>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><span class="eyebrow">INSCRIPTION</span><h2 id="modalTitle">Participer</h2><form id="registerForm"><input id="registerActivity" type="hidden"><label>Nom du ou des participants<input id="participantName" required placeholder="Prénom(s) et nom(s)"></label><label>Nombre de participants<input id="participantCount" type="number" min="1" value="1" required></label><label>Téléphone<input id="participantPhone" type="tel"></label><button class="primary full" type="submit">Confirmer mon inscription</button></form><p id="registerMsg" class="notice"></p></div></div>
+<div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
